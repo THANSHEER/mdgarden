@@ -184,11 +184,19 @@ describe('mdgarden publish', () => {
     if (dir) await fs.rm(dir, { recursive: true, force: true });
   });
 
-  it('fails clearly when no deploy target is configured', async () => {
+  it('defaults to github target and fails clearly outside a git repo', async () => {
     dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mdgarden-cli-publish-'));
     await runCli(['build', '.', '-y'], dir);
     const { stderr, code } = await runCli(['publish', '.'], dir);
     expect(code).toBe(1);
-    expect(stderr).toContain('No deploy target specified');
+    expect(stderr).toContain('is not a git repository');
+  });
+
+  it('rejects an unknown deploy target', async () => {
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mdgarden-cli-publish-target-'));
+    await runCli(['build', '.', '-y'], dir);
+    const { stderr, code } = await runCli(['publish', '.', '--target', 'azure'], dir);
+    expect(code).toBe(1);
+    expect(stderr).toContain('Unknown deploy target');
   });
 });

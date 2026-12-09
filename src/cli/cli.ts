@@ -227,12 +227,11 @@ cli
   );
 
 cli
-  .command('publish [contentDir]', 'Build and deploy to GitHub Pages or Cloudflare Pages')
+  .command('publish [contentDir]', 'Build and deploy to GitHub Pages')
   .option('-o, --out <dir>', 'Output directory (default: from config or "public")')
   .option('-c, --config <file>', 'Path to mdgarden.config.json')
-  .option('-t, --target <target>', 'Deploy target: github or cloudflare')
+  .option('-t, --target <target>', 'Deploy target (default: github)')
   .option('-b, --branch <branch>', 'Git branch for GitHub Pages (default: gh-pages)')
-  .option('--project-name <name>', 'Cloudflare Pages project name')
   .option('-m, --message <message>', 'Commit message for the GitHub Pages deploy')
   .action(
     async (
@@ -242,7 +241,6 @@ cli
         config?: string;
         target?: string;
         branch?: string;
-        projectName?: string;
         message?: string;
       },
     ) => {
@@ -251,9 +249,8 @@ cli
           contentDir,
           outDir: options.out,
           configPath: options.config,
-          target: options.target as 'github' | 'cloudflare' | undefined,
+          target: options.target as 'github' | undefined,
           branch: options.branch,
-          projectName: options.projectName,
           message: options.message,
         });
       } catch (err) {

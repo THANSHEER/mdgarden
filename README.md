@@ -6,7 +6,7 @@
 
 **A fast, framework-free static site generator for Markdown notes.**
 
-Current release: `v0.5.0` — Security hardening, automated updates, reliable builds
+Current release: `v0.7.0` — Copy-code buttons, GitHub Pages site, and simpler publishing
 
 Search, backlinks, tags, graph view, dark mode, math, and syntax highlighting.
 Zero config. No runtime framework.
@@ -17,7 +17,7 @@ Zero config. No runtime framework.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node version](https://img.shields.io/node/v/mdgarden.svg)](package.json)
 
-[Why mdgarden](#why-mdgarden) · [Features](#features) · [Install](#install) · [Quick Start](#quick-start) · [Docs](#docs)
+[Why mdgarden](#why-mdgarden) · [Features](#features) · [Install](#install) · [Quick Start](#quick-start) · [Live Docs](https://thansheer.github.io/mdgarden/docs/) · [Website](https://thansheer.github.io/mdgarden/)
 
 </div>
 
@@ -76,6 +76,9 @@ mdgarden serve ./my-notes -o ./preview
 # Change the theme or configuration
 mdgarden redesign ./my-notes --theme forest -y
 mdgarden config set site.author "Your Name" -c ./my-notes/mdgarden.config.json
+
+# Deploy to GitHub Pages
+mdgarden publish ./my-notes
 ```
 
 Keep the output directory outside the notes folder when using `serve`, so the

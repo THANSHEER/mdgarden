@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog · mdgarden</title>
+  <meta name="description" content="Release history and notable changes for mdgarden, the fast, framework-free Markdown digital garden generator.">
+  <meta property="og:title" content="Changelog · mdgarden">
+  <meta property="og:description" content="Release history and notable changes for mdgarden, the fast, framework-free Markdown digital garden generator.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav solid">
+    <a class="brand" href="index.html">mdgarden</a>
+    <nav class="links">
+      <a href="index.html#story">Features</a>
+      <a href="index.html#details">Details</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/THANSHEER/mdgarden">GitHub</a>
+  </header>
+
+  <section class="subpage-hero">
+    <p class="kicker">Release History</p>
+    <h1>Changelog</h1>
+    <p class="lede">All notable changes to mdgarden are documented here and published alongside <a href="https://github.com/THANSHEER/mdgarden/releases">GitHub Releases</a>.</p>
+  </section>
+
+  <main id="main">
+    <section class="doc-section">
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.7.0</span>
+          <span class="changelog-date">2026-12-09</span>
+        </div>
+        <h2>Copy-Code Buttons, GitHub Pages Site &amp; Simpler Publishing</h2>
+        <ul>
+          <li><strong>One-Click Copy on Code Blocks:</strong> Fenced code blocks now include a copy button with instant feedback, keyboard focus support, and Mermaid exclusion.</li>
+          <li><strong>New Project Website &amp; Live Docs:</strong> Added a dedicated landing page, changelog, privacy policy, and live documentation site on GitHub Pages.</li>
+          <li><strong>Simpler GitHub Pages Publishing:</strong> <code>mdgarden publish</code> now defaults to GitHub Pages automatically without requiring <code>--target github</code>.</li>
+          <li><strong>Streamlined Links &amp; Docs:</strong> Removed legacy Cloudflare Pages deployment options and <code>geekstash.dev</code> references in favor of GitHub Pages.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.6.0</span>
+          <span class="changelog-date">2026-09-27</span>
+        </div>
+        <h2>Enhanced Sitemap, SEO &amp; Discoverability</h2>
+        <ul>
+          <li><strong>Visual HTML Sitemap (<code>/sitemap/</code>):</strong> Auto-generated garden directory organizing all notes alphabetically (A–Z) with jump navigation, publication dates, and quick links to tags and feeds.</li>
+          <li><strong>Supercharged XML Sitemap:</strong> Added <code>&lt;priority&gt;</code> and <code>&lt;changefreq&gt;</code> tags with smart defaults, custom frontmatter overrides, and automatic <code>mtime</code> fallback for <code>&lt;lastmod&gt;</code>.</li>
+          <li><strong>Enhanced SEO &amp; Social Metadata:</strong> Automatic Open Graph (<code>og:*</code>), Twitter Cards, author, and article publication metadata for rich link previews.</li>
+          <li><strong>RSS &amp; Sitemap Discovery Tags:</strong> Standard <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code> and <code>&lt;link rel="sitemap" type="application/xml"&gt;</code> in document <code>&lt;head&gt;</code>.</li>
+          <li><strong>Selective Indexing Controls:</strong> Added <code>sitemap: false</code> and <code>noindex: true</code> frontmatter controls to omit private notes from sitemaps and search engines.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.5.0</span>
+          <span class="changelog-date">2026-08-12</span>
+        </div>
+        <h2>Security Hardening &amp; Automated Updates</h2>
+        <ul>
+          <li><strong>Safer Release Process:</strong> Publishing uses auto-expiring OIDC security tokens.</li>
+          <li><strong>Continuous Security Scanning:</strong> Automated CodeQL and dependency vulnerability scanning.</li>
+          <li><strong>Security Policy &amp; Reliable Builds:</strong> Added <code>SECURITY.md</code> and enhanced CI/CD verification.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.4.0</span>
+          <span class="changelog-date">2026-08-06</span>
+        </div>
+        <h2>Obsidian Publish-Inspired Redesign &amp; Faster Builds</h2>
+        <ul>
+          <li><strong>Obsidian Publish-Inspired UI:</strong> Complete visual refresh with updated spacing, typography, sidebar layouts, graph styling, mobile-first search, and recent notes.</li>
+          <li><strong>Broken Wikilink Warnings:</strong> Warns during builds when internal links point to nonexistent notes.</li>
+          <li><strong>Smarter Build Cache:</strong> Invalidates render cache when site configuration changes, delivering 50% faster incremental builds.</li>
+          <li><strong>Hardened Installer &amp; Update Checks:</strong> Hardened <code>install.sh</code> and improved <code>mdgarden update</code> reliability.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.3.0</span>
+          <span class="changelog-date">2026-07-04</span>
+        </div>
+        <h2>Auto-Updates &amp; Smart Link Previews</h2>
+        <ul>
+          <li><strong><code>mdgarden update</code> Command:</strong> Auto-upgrade to the latest version across npm, Homebrew, and standalone binaries.</li>
+          <li><strong>Enhanced Link Popovers:</strong> Faster display, improved positioning and accessibility, and touch-friendly pointer events.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <div class="changelog-meta">
+          <span class="changelog-badge">v0.2.0</span>
+          <span class="changelog-date">2026-06-28</span>
+        </div>
+        <h2>Incremental Builds &amp; SPA Transitions</h2>
+        <ul>
+          <li><strong>Incremental Builds:</strong> Only rebuild changed files for 10x faster rebuilds on large vaults.</li>
+          <li><strong>SPA Transitions:</strong> Smooth single-page-app-style page navigation without a frontend framework.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <p class="brand">mdgarden</p>
+      <p class="tag">MIT License · <a href="index.html">Home</a> · <a href="docs/index.html">Docs</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/THANSHEER/mdgarden/issues/new">Report an Issue</a></p>
+      <p class="credit"><a href="https://www.buymeacoffee.com/thanshi26"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=thanshi26&button_colour=15803d&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" height="36"></a></p>
+    </footer>
+  </div>
+</body>
+</html>

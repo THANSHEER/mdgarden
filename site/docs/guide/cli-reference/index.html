@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-base="/mdgarden/docs">
+<head>
+<script>
+  (function() {
+    const t = localStorage.getItem('mdgarden-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  })();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI Reference — mdgarden</title>
+<meta name="description" content="Every mdgarden command, flag, and what it does">
+<meta name="generator" content="mdgarden 0.7.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%232f6f4f%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%222.5%22%3E%3C%2Frect%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%222%22%20height%3D%229%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Cellipse%20cx%3D%2211.5%22%20cy%3D%2210.5%22%20rx%3D%225%22%20ry%3D%222.5%22%20transform%3D%22rotate(-35%2011.5%2010.5)%22%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%2220.5%22%20cy%3D%2210.5%22%20rx%3D%225%22%20ry%3D%222.5%22%20transform%3D%22rotate(35%2020.5%2010.5)%22%3E%3C%2Fellipse%3E%3C%2Fsvg%3E">
+<link rel="alternate" type="application/rss+xml" title="mdgarden" href="/mdgarden/docs/rss.xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/mdgarden/docs/sitemap.xml">
+<link rel="stylesheet" href="/mdgarden/docs/styles.css">
+<link rel="stylesheet" href="/mdgarden/docs/katex/katex.min.css">
+
+
+<link rel="canonical" href="https://thansheer.github.io/mdgarden/docs/guide/cli-reference/">
+<meta name="author" content="Mohammed Thanseer">
+<meta property="og:title" content="CLI Reference">
+<meta property="og:description" content="Every mdgarden command, flag, and what it does">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thansheer.github.io/mdgarden/docs/guide/cli-reference/">
+<meta property="og:site_name" content="mdgarden">
+<meta property="article:tag" content="guide">
+<meta property="article:tag" content="cli">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CLI Reference">
+<meta name="twitter:description" content="Every mdgarden command, flag, and what it does">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="mobile-bar">
+<button class="icon-button" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="Menu" title="Menu">☰</button>
+<a class="site-title" href="/mdgarden/docs/">mdgarden</a>
+<div class="mobile-bar-actions"><button class="search-trigger search-trigger-icon icon-button" type="button" data-search-open data-placeholder="Search notes…" data-close-label="Close" data-results-label="Search results" aria-label="Search" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></div>
+</header>
+<button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close"></button>
+<div class="layout">
+<aside class="sidebar sidebar-left" id="site-sidebar" aria-label="Site navigation">
+<div class="sidebar-fixed">
+<div class="sidebar-header">
+<a class="sidebar-logo sidebar-logo-mark" href="/mdgarden/docs/" aria-label="mdgarden"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect x="9" y="15" width="14" height="13" rx="2.5"></rect><rect x="15" y="9" width="2" height="9" rx="1"></rect><ellipse cx="11.5" cy="10.5" rx="5" ry="2.5" transform="rotate(-35 11.5 10.5)"></ellipse><ellipse cx="20.5" cy="10.5" rx="5" ry="2.5" transform="rotate(35 20.5 10.5)"></ellipse></svg></a>
+<a class="site-title" href="/mdgarden/docs/">mdgarden</a>
+<nav class="sidebar-nav"><a class="nav-link" href="https://thansheer.github.io/mdgarden/">Home</a><a class="nav-link" href="https://github.com/THANSHEER/mdgarden">GitHub</a><a class="nav-link" href="https://www.npmjs.com/package/mdgarden">npm</a></nav>
+<button class="search-trigger" type="button" data-search-open data-placeholder="Search notes…" data-close-label="Close" data-results-label="Search results" aria-label="Search" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span class="search-trigger-label">Search notes…</span></button>
+</div>
+</div>
+<div class="sidebar-scroll">
+<div class="sidebar-profile"><div class="sidebar-profile-name">Mohammed Thanseer</div><p class="sidebar-profile-bio">A lightweight, framework-free static-site generator for Markdown notes</p></div>
+<ul class="explorer-list"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Getting Started folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Getting Started">Getting Started</span></div><ul class="explorer-children"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Updating folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Updating">Updating</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/getting-started/updating/update-guide/" title="Update Guide">Update Guide</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/configuration/" title="Configuration">Configuration</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/download/" title="Download">Download</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/initial-setup/" title="Initial Setup">Initial Setup</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/installation/" title="Installation">Installation</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/quick-start/" title="Quick Start">Quick Start</a></li></ul></li><li class="explorer-folder is-open"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="true" aria-label="Toggle Guide folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Guide">Guide</span></div><ul class="explorer-children"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Architecture folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Architecture">Architecture</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/guide/architecture/project-architecture/" title="Project Architecture">Project Architecture</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/guide/cli-reference/" class="is-active" aria-current="page" title="CLI Reference">CLI Reference</a></li><li class="explorer-file"><a href="/mdgarden/docs/guide/markdown-syntax/" title="Markdown Syntax">Markdown Syntax</a></li><li class="explorer-file"><a href="/mdgarden/docs/guide/themes-and-customization/" title="Themes and Customization">Themes and Customization</a></li></ul></li><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Showcase folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Showcase">Showcase</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/showcase/code-highlighting/" title="Code Highlighting">Code Highlighting</a></li><li class="explorer-file"><a href="/mdgarden/docs/showcase/diagrams/" title="Diagrams">Diagrams</a></li><li class="explorer-file"><a href="/mdgarden/docs/showcase/math/" title="Math">Math</a></li></ul></li><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Support folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Support">Support</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/support/contribution-guide/" title="Contribution Guide">Contribution Guide</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/donate/" title="Donate">Donate</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/reporting-issues/" title="Reporting Issues">Reporting Issues</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/troubleshooting/" title="Troubleshooting">Troubleshooting</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/about/" title="About">About</a></li></ul>
+</div>
+</aside>
+<main class="content" id="main-content" tabindex="-1">
+<article class="md-content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/mdgarden/docs/">Home</a><span class="crumb-sep">/</span><a href="/mdgarden/docs/guide/">Guide</a><span class="crumb-sep">/</span><span aria-current="page">CLI Reference</span></nav>
+<h1 class="page-title" id="cli-reference">CLI Reference</h1>
+<div class="page-meta"><time datetime="2026-08-06">Aug 6, 2026</time><span class="reading-time">1 min read</span><a class="tag" href="/mdgarden/docs/tags/guide/">#guide</a><a class="tag" href="/mdgarden/docs/tags/cli/">#cli</a></div>
+<h2 id="commands">Commands</h2>
+<h3 id="mdgarden-build-contentdir"><code>mdgarden build [contentDir]</code></h3>
+<p>Build a static site from a folder of Markdown. Runs the setup wizard first
+if no config exists yet and the terminal is interactive.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o, --out &lt;dir&gt;</code></td>
+<td>Output directory (default: from config, or <code>public</code>)</td>
+</tr>
+<tr>
+<td><code>-c, --config &lt;file&gt;</code></td>
+<td>Path to <code>mdgarden.config.json</code></td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip the interactive setup; build with config/defaults</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-rebuild-contentdir"><code>mdgarden rebuild [contentDir]</code></h3>
+<p>Like <code>build</code>, but requires an existing <code>mdgarden.config.json</code> — never
+launches the wizard. Useful in CI.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o, --out &lt;dir&gt;</code></td>
+<td>Output directory</td>
+</tr>
+<tr>
+<td><code>-c, --config &lt;file&gt;</code></td>
+<td>Path to <code>mdgarden.config.json</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-serve-contentdir"><code>mdgarden serve [contentDir]</code></h3>
+<p>Build, then serve locally with live reload. Watches <code>contentDir</code> (and the
+config file) for changes and rebuilds automatically.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p, --port &lt;port&gt;</code></td>
+<td>Port to listen on (default: <code>3000</code>, tries the next few if busy)</td>
+</tr>
+<tr>
+<td><code>-o, --out &lt;dir&gt;</code></td>
+<td>Output directory</td>
+</tr>
+<tr>
+<td><code>-c, --config &lt;file&gt;</code></td>
+<td>Path to <code>mdgarden.config.json</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-init-dir"><code>mdgarden init [dir]</code></h3>
+<p>Scaffold a <code>mdgarden.config.json</code> and sample content in <code>dir</code> (default <code>.</code>).</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip prompts; scaffold with sensible defaults</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-redesign-dir"><code>mdgarden redesign [dir]</code></h3>
+<p>Pick a new theme preset for an existing site and rebuild.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--theme &lt;id&gt;</code></td>
+<td>Theme preset id: <code>default</code>, <code>forest</code>, <code>rose</code>, <code>nord</code>, <code>ink</code></td>
+</tr>
+<tr>
+<td><code>-y, --yes</code></td>
+<td>Skip prompts (requires <code>--theme</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-config-action-key-value"><code>mdgarden config &lt;action&gt; [key] [value]</code></h3>
+<p>Read or edit <code>mdgarden.config.json</code> without hand-writing JSON.</p>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mdgarden</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [key]          </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># print whole config, or one dotted key</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mdgarden</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> set</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">ke</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">y</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">></span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">valu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">e</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">></span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  # write a value (parsed as JSON if possible)</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mdgarden</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> config</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> unset</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &#x3C;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">ke</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">y</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">></span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # remove a key, falling back to default</span></span>
+<span class="line"></span></code></pre>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c, --config &lt;file&gt;</code></td>
+<td>Path to <code>mdgarden.config.json</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="mdgarden-update"><code>mdgarden update</code></h3>
+<p>Update <code>mdgarden</code> to the latest available version.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-b, --background</code></td>
+<td>Run the update in the background and return immediately</td>
+</tr>
+</tbody>
+</table>
+<p>Update behavior depends on the install source:</p>
+<ul>
+<li>standalone installs re-run the bundled installer against the current binary
+directory;</li>
+<li>Homebrew installs use <code>brew upgrade mdgarden</code>;</li>
+<li>npm installs use <code>npm install -g mdgarden@latest</code>.</li>
+</ul>
+<h3 id="mdgarden-publish-contentdir"><code>mdgarden publish [contentDir]</code></h3>
+<p>Build, then deploy straight to GitHub Pages.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t, --target &lt;target&gt;</code></td>
+<td>Deploy target (default <code>github</code>)</td>
+</tr>
+<tr>
+<td><code>-b, --branch &lt;branch&gt;</code></td>
+<td>Git branch for GitHub Pages (default <code>gh-pages</code>)</td>
+</tr>
+<tr>
+<td><code>-m, --message &lt;message&gt;</code></td>
+<td>Commit message for the GitHub Pages deploy</td>
+</tr>
+<tr>
+<td><code>-o, --out &lt;dir&gt;</code></td>
+<td>Output directory</td>
+</tr>
+<tr>
+<td><code>-c, --config &lt;file&gt;</code></td>
+<td>Path to <code>mdgarden.config.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><code>mdgarden --help</code> / <code>mdgarden &lt;command&gt; --help</code> for this same reference
+in your terminal.</li>
+<li><code>mdgarden --version</code> to print the installed version.</li>
+</ul>
+
+</article>
+</main>
+<aside class="sidebar sidebar-right" aria-label="On this page and related notes"><h2>On this page</h2><nav aria-label="On this page"><ul class="toc-list"><li><a class="toc-h2" href="#commands">Commands</a></li><li><a class="toc-h3" href="#mdgarden-build-contentdir">`mdgarden build [contentDir]`</a></li><li><a class="toc-h3" href="#mdgarden-rebuild-contentdir">`mdgarden rebuild [contentDir]`</a></li><li><a class="toc-h3" href="#mdgarden-serve-contentdir">`mdgarden serve [contentDir]`</a></li><li><a class="toc-h3" href="#mdgarden-init-dir">`mdgarden init [dir]`</a></li><li><a class="toc-h3" href="#mdgarden-redesign-dir">`mdgarden redesign [dir]`</a></li><li><a class="toc-h3" href="#mdgarden-config-action-key-value">`mdgarden config &lt;action&gt; [key] [value]`</a></li><li><a class="toc-h3" href="#mdgarden-update">`mdgarden update`</a></li><li><a class="toc-h3" href="#mdgarden-publish-contentdir">`mdgarden publish [contentDir]`</a></li><li><a class="toc-h2" href="#see-also">See also</a></li></ul></nav><section class="graph-panel"><h2>Graph</h2><div class="graph-toggle" role="group" aria-label="Graph"><button type="button" class="graph-toggle-btn is-active" data-graph-mode="local" aria-pressed="true">This note</button><button type="button" class="graph-toggle-btn" data-graph-mode="global" aria-pressed="false">Vault</button></div><div class="graph" data-graph><p class="sr-only">Interactive note graph. Use the link list below for keyboard navigation.</p><div class="graph-controls"><button type="button" class="graph-control-btn" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="graph-control-btn" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="graph-control-btn" data-graph-zoom="reset" aria-label="Reset view" title="Reset view">⛶</button></div><canvas aria-hidden="true"></canvas><details class="graph-links"><summary>Browse graph links</summary><ul></ul></details></div></section><section class="backlinks"><h2>Linked references</h2><ul class="backlink-list"><li class="backlink-item"><a href="/mdgarden/docs/getting-started/quick-start/">Quick Start</a></li><li class="backlink-item"><a href="/mdgarden/docs/guide/markdown-syntax/">Markdown Syntax</a></li><li class="backlink-item"><a href="/mdgarden/docs/">mdgarden Documentation</a></li></ul></section><section class="recent-notes"><h2>Recent notes</h2><ul class="recent-notes-list"><li class="recent-notes-item"><a href="/mdgarden/docs/about/">About</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/showcase/code-highlighting/">Code Highlighting</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/getting-started/configuration/">Configuration</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/support/contribution-guide/">Contribution Guide</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/showcase/diagrams/">Diagrams</a> <span class="recent-notes-date">Aug 6, 2026</span></li></ul></section></aside>
+</div>
+<a class="powered-by-mdgarden" href="https://thansheer.github.io/mdgarden/" title="Built with mdgarden">Built with mdgarden</a>
+<script src="/mdgarden/docs/mdgarden.client.js" defer></script>
+</body>
+</html>

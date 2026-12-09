@@ -102,11 +102,9 @@ export interface CommentsConfig {
 
 /** Static-hosting deploy target, used by `mdgarden publish`. */
 export interface DeployConfig {
-  target: 'github' | 'cloudflare';
+  target: 'github';
   /** Branch to publish to for GitHub Pages (default "gh-pages"). */
   branch?: string;
-  /** Cloudflare Pages project name. */
-  projectName?: string;
 }
 
 export interface MdgardenConfig {

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · mdgarden</title>
+  <meta name="description" content="Privacy policy for mdgarden, a local-first Markdown static-site generator with zero telemetry.">
+  <meta property="og:title" content="Privacy Policy · mdgarden">
+  <meta property="og:description" content="Privacy policy for mdgarden, a local-first Markdown static-site generator with zero telemetry.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav solid">
+    <a class="brand" href="index.html">mdgarden</a>
+    <nav class="links">
+      <a href="index.html#story">Features</a>
+      <a href="index.html#details">Details</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/THANSHEER/mdgarden">GitHub</a>
+  </header>
+
+  <section class="subpage-hero">
+    <p class="kicker">Local-First</p>
+    <h1>Privacy Policy</h1>
+    <p class="lede">mdgarden is a local command-line static-site generator. It builds your notes into static HTML on your own machine without collecting telemetry.</p>
+  </section>
+
+  <main id="main">
+    <section class="doc-section">
+      <article class="doc-card">
+        <h2>What mdgarden does not do</h2>
+        <ul>
+          <li>It does not collect telemetry, usage analytics, or crash reports.</li>
+          <li>It does not upload your Markdown notes or generated site to any author-operated server.</li>
+          <li>It does not embed tracking scripts in generated static sites.</li>
+        </ul>
+        <p>Bug reports and feature requests are handled directly on <a href="https://github.com/THANSHEER/mdgarden/issues">GitHub Issues</a> only when you choose to open one.</p>
+      </article>
+
+      <article class="doc-card">
+        <h2>What mdgarden stores locally</h2>
+        <h3>Build cache &amp; configuration</h3>
+        <p>When you run <code>mdgarden init</code> or <code>mdgarden build</code>, mdgarden reads and writes files strictly within the directory you specify:</p>
+        <ul>
+          <li><strong>Configuration:</strong> <code>mdgarden.config.json</code> stores your site title, theme, feature flags, and build paths.</li>
+          <li><strong>Incremental cache:</strong> <code>.mdgarden-cache.json</code> caches parsed HTML and metadata locally so subsequent builds skip unchanged files.</li>
+          <li><strong>Generated output:</strong> Static HTML, CSS, JS, search index, and media assets are written to your configured output directory.</li>
+        </ul>
+      </article>
+
+      <article class="doc-card">
+        <h2>Network requests &amp; optional features</h2>
+        <ul>
+          <li><strong>Version checks:</strong> Running <code>mdgarden update</code> queries the public GitHub Releases API or npm/Homebrew to check for newer releases.</li>
+          <li><strong>GitHub Pages deploy:</strong> Running <code>mdgarden publish --target github</code> pushes the built output directory to your configured Git remote using your local Git credentials.</li>
+          <li><strong>Optional site embeds:</strong> Generated sites only load third-party resources if you explicitly enable them in configuration (such as Giscus comments or custom font URLs).</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <div class="footer-wrap">
+    <footer class="footer">
+      <p class="brand">mdgarden</p>
+      <p class="tag">MIT License · <a href="index.html">Home</a> · <a href="docs/index.html">Docs</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/THANSHEER/mdgarden/issues/new">Report an Issue</a></p>
+      <p class="credit"><a href="https://www.buymeacoffee.com/thanshi26"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=thanshi26&button_colour=15803d&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" height="36"></a></p>
+    </footer>
+  </div>
+</body>
+</html>

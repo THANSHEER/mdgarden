@@ -441,7 +441,7 @@ export async function runConfigWizard(cwd: string): Promise<WizardResult> {
 
   const baseUrl = await p.text({
     message: 'Site URL (optional — used by RSS/sitemap)',
-    placeholder: 'https://my-notes.pages.dev',
+    placeholder: 'https://username.github.io/my-notes',
     defaultValue: '',
   });
   cancelled(baseUrl);

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-base="/mdgarden/docs">
+<head>
+<script>
+  (function() {
+    const t = localStorage.getItem('mdgarden-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  })();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribution Guide — mdgarden</title>
+<meta name="description" content="How to set up mdgarden locally, run tests, and submit changes">
+<meta name="generator" content="mdgarden 0.7.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22%232f6f4f%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%229%22%20y%3D%2215%22%20width%3D%2214%22%20height%3D%2213%22%20rx%3D%222.5%22%3E%3C%2Frect%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%222%22%20height%3D%229%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Cellipse%20cx%3D%2211.5%22%20cy%3D%2210.5%22%20rx%3D%225%22%20ry%3D%222.5%22%20transform%3D%22rotate(-35%2011.5%2010.5)%22%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%2220.5%22%20cy%3D%2210.5%22%20rx%3D%225%22%20ry%3D%222.5%22%20transform%3D%22rotate(35%2020.5%2010.5)%22%3E%3C%2Fellipse%3E%3C%2Fsvg%3E">
+<link rel="alternate" type="application/rss+xml" title="mdgarden" href="/mdgarden/docs/rss.xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/mdgarden/docs/sitemap.xml">
+<link rel="stylesheet" href="/mdgarden/docs/styles.css">
+<link rel="stylesheet" href="/mdgarden/docs/katex/katex.min.css">
+
+
+<link rel="canonical" href="https://thansheer.github.io/mdgarden/docs/support/contribution-guide/">
+<meta name="author" content="Mohammed Thanseer">
+<meta property="og:title" content="Contribution Guide">
+<meta property="og:description" content="How to set up mdgarden locally, run tests, and submit changes">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thansheer.github.io/mdgarden/docs/support/contribution-guide/">
+<meta property="og:site_name" content="mdgarden">
+<meta property="article:tag" content="support">
+<meta property="article:tag" content="contributing">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contribution Guide">
+<meta name="twitter:description" content="How to set up mdgarden locally, run tests, and submit changes">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="mobile-bar">
+<button class="icon-button" type="button" data-sidebar-toggle aria-controls="site-sidebar" aria-expanded="false" aria-label="Menu" title="Menu">☰</button>
+<a class="site-title" href="/mdgarden/docs/">mdgarden</a>
+<div class="mobile-bar-actions"><button class="search-trigger search-trigger-icon icon-button" type="button" data-search-open data-placeholder="Search notes…" data-close-label="Close" data-results-label="Search results" aria-label="Search" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></div>
+</header>
+<button class="sidebar-backdrop" type="button" data-sidebar-backdrop aria-label="Close"></button>
+<div class="layout">
+<aside class="sidebar sidebar-left" id="site-sidebar" aria-label="Site navigation">
+<div class="sidebar-fixed">
+<div class="sidebar-header">
+<a class="sidebar-logo sidebar-logo-mark" href="/mdgarden/docs/" aria-label="mdgarden"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true"><rect x="9" y="15" width="14" height="13" rx="2.5"></rect><rect x="15" y="9" width="2" height="9" rx="1"></rect><ellipse cx="11.5" cy="10.5" rx="5" ry="2.5" transform="rotate(-35 11.5 10.5)"></ellipse><ellipse cx="20.5" cy="10.5" rx="5" ry="2.5" transform="rotate(35 20.5 10.5)"></ellipse></svg></a>
+<a class="site-title" href="/mdgarden/docs/">mdgarden</a>
+<nav class="sidebar-nav"><a class="nav-link" href="https://thansheer.github.io/mdgarden/">Home</a><a class="nav-link" href="https://github.com/THANSHEER/mdgarden">GitHub</a><a class="nav-link" href="https://www.npmjs.com/package/mdgarden">npm</a></nav>
+<button class="search-trigger" type="button" data-search-open data-placeholder="Search notes…" data-close-label="Close" data-results-label="Search results" aria-label="Search" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span class="search-trigger-label">Search notes…</span></button>
+</div>
+</div>
+<div class="sidebar-scroll">
+<div class="sidebar-profile"><div class="sidebar-profile-name">Mohammed Thanseer</div><p class="sidebar-profile-bio">A lightweight, framework-free static-site generator for Markdown notes</p></div>
+<ul class="explorer-list"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Getting Started folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Getting Started">Getting Started</span></div><ul class="explorer-children"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Updating folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Updating">Updating</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/getting-started/updating/update-guide/" title="Update Guide">Update Guide</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/configuration/" title="Configuration">Configuration</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/download/" title="Download">Download</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/initial-setup/" title="Initial Setup">Initial Setup</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/installation/" title="Installation">Installation</a></li><li class="explorer-file"><a href="/mdgarden/docs/getting-started/quick-start/" title="Quick Start">Quick Start</a></li></ul></li><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Guide folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Guide">Guide</span></div><ul class="explorer-children"><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Architecture folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Architecture">Architecture</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/guide/architecture/project-architecture/" title="Project Architecture">Project Architecture</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/guide/cli-reference/" title="CLI Reference">CLI Reference</a></li><li class="explorer-file"><a href="/mdgarden/docs/guide/markdown-syntax/" title="Markdown Syntax">Markdown Syntax</a></li><li class="explorer-file"><a href="/mdgarden/docs/guide/themes-and-customization/" title="Themes and Customization">Themes and Customization</a></li></ul></li><li class="explorer-folder"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="false" aria-label="Toggle Showcase folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Showcase">Showcase</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/showcase/code-highlighting/" title="Code Highlighting">Code Highlighting</a></li><li class="explorer-file"><a href="/mdgarden/docs/showcase/diagrams/" title="Diagrams">Diagrams</a></li><li class="explorer-file"><a href="/mdgarden/docs/showcase/math/" title="Math">Math</a></li></ul></li><li class="explorer-folder is-open"><div class="folder-header"><button class="folder-toggle" type="button" aria-expanded="true" aria-label="Toggle Support folder"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button><span class="folder-label" title="Support">Support</span></div><ul class="explorer-children"><li class="explorer-file"><a href="/mdgarden/docs/support/contribution-guide/" class="is-active" aria-current="page" title="Contribution Guide">Contribution Guide</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/donate/" title="Donate">Donate</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/reporting-issues/" title="Reporting Issues">Reporting Issues</a></li><li class="explorer-file"><a href="/mdgarden/docs/support/troubleshooting/" title="Troubleshooting">Troubleshooting</a></li></ul></li><li class="explorer-file"><a href="/mdgarden/docs/about/" title="About">About</a></li></ul>
+</div>
+</aside>
+<main class="content" id="main-content" tabindex="-1">
+<article class="md-content">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/mdgarden/docs/">Home</a><span class="crumb-sep">/</span><a href="/mdgarden/docs/support/">Support</a><span class="crumb-sep">/</span><span aria-current="page">Contribution Guide</span></nav>
+<h1 class="page-title" id="contribution-guide">Contribution Guide</h1>
+<div class="page-meta"><time datetime="2026-08-06">Aug 6, 2026</time><span class="reading-time">1 min read</span><a class="tag" href="/mdgarden/docs/tags/support/">#support</a><a class="tag" href="/mdgarden/docs/tags/contributing/">#contributing</a></div>
+<p><code>mdgarden</code> is open source — contributions of code, docs, or bug reports are
+welcome. This page is the vault-friendly version of the repo's
+<code>CONTRIBUTING.md</code>; that file is the source of truth if the two ever drift.</p>
+<h2 id="local-development">Local development</h2>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">git</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> clone</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> https://github.com/THANSHEER/mdgarden.git</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mdgarden</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # also builds assets via the `prepare` lifecycle hook</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> dev</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">         # esbuild watch mode</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> typecheck</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    # TypeScript only, no bundling</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        # full production build (typecheck + bundle + .d.ts)</span></span>
+<span class="line"></span></code></pre>
+<h2 id="tests">Tests</h2>
+<p><code>mdgarden</code> uses <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>:</p>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">         # run once</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test:watch</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">   # watch mode</span></span>
+<span class="line"></span></code></pre>
+<h2 id="using-this-vault-to-verify-changes">Using this vault to verify changes</h2>
+<p><code>test_vault/</code> (this vault) is the manual-testing fixture — see
+<a href="/mdgarden/docs/" class="wikilink">the homepage</a> for what it demonstrates. Two commands cover the
+loop, each rebuilding the package first so your latest source changes are
+picked up:</p>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vault:build</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">   # builds test_vault → .vault-site (gitignored)</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vault:dev</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      # serves it at http://localhost:3000 with live reload</span></span>
+<span class="line"></span></code></pre>
+<p>Build output deliberately lives outside <code>test_vault/</code>, not nested inside
+it — a nested output dir would make <code>vault:dev</code>'s watcher see its own
+output as a content change and rebuild forever.</p>
+<div class="callout callout-note" data-callout="note">
+<div class="callout-title">Note</div>
+<p><code>test/fixtures</code> intentionally contains edge cases like broken frontmatter.
+The build must never crash on them — if you touch the parser, run the
+full test suite, not just the vault.</p></div>
+<h2 id="standalone-binary-node-sea">Standalone binary (Node SEA)</h2>
+<pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build:binary</span></span>
+<span class="line"></span></code></pre>
+<p>Outputs to <code>build/mdgarden</code> (<code>build/mdgarden.exe</code> on Windows).</p>
+<div class="callout callout-important" data-callout="important">
+<div class="callout-title">Important</div>
+<p>SEA builds require an <strong>official, statically-linked Node binary</strong> with
+the fuse sentinel — Homebrew/shared Node installs won't work. If needed,
+download one from <a href="https://nodejs.org/dist" target="_blank" rel="noopener noreferrer">nodejs.org/dist</a> and set
+<code>MDGARDEN_SEA_NODE=/path/to/node npm run build:binary</code>.</p></div>
+<h2 id="project-layout">Project layout</h2>
+<p>See <a href="/mdgarden/docs/guide/architecture/project-architecture/" class="wikilink">Architecture</a> for the
+domain breakdown (<code>src/cli/</code>, <code>src/core/</code>, <code>src/parser/</code>,
+<code>src/features/</code>, <code>src/client/</code>).</p>
+<h2 id="submitting-changes">Submitting changes</h2>
+<p>Open a pull request against <code>main</code> with a clear description of what
+changed and why. Keep changes focused — small, reviewable PRs land faster
+than large ones. Found something to fix but don't have time to do it
+yourself? See <a href="/mdgarden/docs/support/reporting-issues/" class="wikilink">Reporting Issues</a> instead.</p>
+
+</article>
+</main>
+<aside class="sidebar sidebar-right" aria-label="On this page and related notes"><h2>On this page</h2><nav aria-label="On this page"><ul class="toc-list"><li><a class="toc-h2" href="#local-development">Local development</a></li><li><a class="toc-h2" href="#tests">Tests</a></li><li><a class="toc-h2" href="#using-this-vault-to-verify-changes">Using this vault to verify changes</a></li><li><a class="toc-h2" href="#standalone-binary-node-sea">Standalone binary (Node SEA)</a></li><li><a class="toc-h2" href="#project-layout">Project layout</a></li><li><a class="toc-h2" href="#submitting-changes">Submitting changes</a></li></ul></nav><section class="graph-panel"><h2>Graph</h2><div class="graph-toggle" role="group" aria-label="Graph"><button type="button" class="graph-toggle-btn is-active" data-graph-mode="local" aria-pressed="true">This note</button><button type="button" class="graph-toggle-btn" data-graph-mode="global" aria-pressed="false">Vault</button></div><div class="graph" data-graph><p class="sr-only">Interactive note graph. Use the link list below for keyboard navigation.</p><div class="graph-controls"><button type="button" class="graph-control-btn" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="graph-control-btn" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button><button type="button" class="graph-control-btn" data-graph-zoom="reset" aria-label="Reset view" title="Reset view">⛶</button></div><canvas aria-hidden="true"></canvas><details class="graph-links"><summary>Browse graph links</summary><ul></ul></details></div></section><section class="backlinks"><h2>Linked references</h2><ul class="backlink-list"><li class="backlink-item"><a href="/mdgarden/docs/about/">About</a></li><li class="backlink-item"><a href="/mdgarden/docs/guide/architecture/project-architecture/">Project Architecture</a></li><li class="backlink-item"><a href="/mdgarden/docs/support/donate/">Donate</a></li><li class="backlink-item"><a href="/mdgarden/docs/support/reporting-issues/">Reporting Issues</a></li><li class="backlink-item"><a href="/mdgarden/docs/">mdgarden Documentation</a></li></ul></section><section class="recent-notes"><h2>Recent notes</h2><ul class="recent-notes-list"><li class="recent-notes-item"><a href="/mdgarden/docs/about/">About</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/guide/cli-reference/">CLI Reference</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/showcase/code-highlighting/">Code Highlighting</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/getting-started/configuration/">Configuration</a> <span class="recent-notes-date">Aug 6, 2026</span></li><li class="recent-notes-item"><a href="/mdgarden/docs/showcase/diagrams/">Diagrams</a> <span class="recent-notes-date">Aug 6, 2026</span></li></ul></section></aside>
+</div>
+<a class="powered-by-mdgarden" href="https://thansheer.github.io/mdgarden/" title="Built with mdgarden">Built with mdgarden</a>
+<script src="/mdgarden/docs/mdgarden.client.js" defer></script>
+</body>
+</html>

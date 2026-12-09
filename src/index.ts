@@ -13,7 +13,7 @@ export type {
 export { loadConfig, resolveConfig, DEFAULT_CONFIG } from './core/config.js';
 export { initSite, redesignSite } from './cli/wizard.js';
 export type { RedesignOptions, RedesignResult } from './cli/wizard.js';
-export { publishSite, publishToGithubPages, publishToCloudflare } from './core/deploy.js';
+export { publishSite, publishToGithubPages } from './core/deploy.js';
 export type { PublishOptions, PublishResult } from './core/deploy.js';
 export type {
   MdgardenConfig,

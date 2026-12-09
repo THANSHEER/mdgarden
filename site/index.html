@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mdgarden · Turn Markdown notes into a fast digital garden</title>
+  <meta name="description" content="Turn a folder of Markdown files or an Obsidian vault into a fast, framework-free static website with search, backlinks, tags, and an interactive graph.">
+  <meta property="og:title" content="mdgarden · Turn Markdown notes into a fast digital garden">
+  <meta property="og:description" content="Turn a folder of Markdown files or an Obsidian vault into a fast, framework-free static website with search, backlinks, tags, and an interactive graph.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4efe6">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/MotionPathPlugin.min.js" integrity="sha384-0PduWGnsKRJBzpu9A/sXL5KEIA1ukwvw/hQ0ygysO756Lfz8NyWKvPuWuwVjdJFX" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
+</head>
+<body id="top">
+  <section id="hero">
+    <canvas role="img" data-webgl></canvas>
+    <img class="fallback" data-fallback data-src="assets/logo.svg" alt="mdgarden emblem">
+    <div class="hero-copy"></div>
+  </section>
+  <main>
+    <noscript>
+      <section class="subpage-hero">
+        <h1>mdgarden</h1>
+        <p class="lede">Turn a folder of Markdown files or an Obsidian vault into a fast, framework-free static website with search, backlinks, tags, and an interactive graph.</p>
+        <p><a href="docs/index.html">Live Docs</a> · <a href="changelog.html">Changelog</a> · <a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/THANSHEER/mdgarden/issues/new">Report an Issue</a></p>
+      </section>
+    </noscript>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
