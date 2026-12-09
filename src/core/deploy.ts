@@ -1,4 +1,4 @@
-// Publish a built site directly to GitHub Pages or Cloudflare Pages.
+// Publish a built site directly to GitHub Pages.
 // No bundled deploy dependencies: shells out to the `git` and `wrangler` CLIs.
 
 import { execFile } from 'node:child_process';
@@ -114,57 +114,15 @@ export async function publishToGithubPages(outDir: string, opts: GithubPagesOpti
   if (pagesUrl) console.log(`  ${pagesUrl}`);
 }
 
-export interface CloudflareOptions {
-  cwd: string;
-  projectName?: string;
-}
-
-async function resolveWranglerRunner(cwd: string): Promise<'wrangler' | 'npx' | null> {
-  try {
-    await run('wrangler', ['--version'], cwd);
-    return 'wrangler';
-  } catch {}
-  try {
-    await run('npx', ['--yes', 'wrangler', '--version'], cwd);
-    return 'npx';
-  } catch {}
-  return null;
-}
-
-/** Publish a built directory to Cloudflare Pages via the `wrangler` CLI (not bundled). */
-export async function publishToCloudflare(outDir: string, opts: CloudflareOptions): Promise<void> {
-  const { cwd } = opts;
-  const runner = await resolveWranglerRunner(cwd);
-  if (!runner) {
-    throw new Error(
-      'wrangler CLI not found. Install it with "npm i -g wrangler" (or rely on npx) and run "wrangler login" first.',
-    );
-  }
-
-  const pagesArgs = ['pages', 'deploy', outDir, ...(opts.projectName ? ['--project-name', opts.projectName] : [])];
-  const [cmd, args] = runner === 'wrangler' ? ['wrangler', pagesArgs] : ['npx', ['--yes', 'wrangler', ...pagesArgs]];
-
-  try {
-    console.log(await run(cmd, args, cwd));
-  } catch (err) {
-    const message = (err as Error).message;
-    if (/not.{0,20}authenticated|please login|wrangler login/i.test(message)) {
-      throw new Error('Cloudflare authentication required — run "wrangler login" and try again.');
-    }
-    throw new Error(message);
-  }
-}
-
 export interface PublishOptions extends BuildOptions {
-  target?: 'github' | 'cloudflare';
+  target?: 'github';
   branch?: string;
-  projectName?: string;
   message?: string;
 }
 
 export interface PublishResult {
   outDir: string;
-  target: 'github' | 'cloudflare';
+  target: 'github';
 }
 
 /** Build the site, then deploy the output to the configured static host. */
@@ -172,31 +130,19 @@ export async function publishSite(opts: PublishOptions = {}): Promise<PublishRes
   const cwd = opts.cwd ?? process.cwd();
   const { config } = await loadConfig(opts.configPath, cwd);
 
-  const target = opts.target ?? config.deploy?.target;
-  if (!target) {
-    throw new Error(
-      'No deploy target specified — pass --target <github|cloudflare> or set "deploy.target" in mdgarden.config.json.',
-    );
-  }
-  if (target !== 'github' && target !== 'cloudflare') {
-    throw new Error(`Unknown deploy target "${target}". Use "github" or "cloudflare".`);
+  const target = opts.target ?? config.deploy?.target ?? 'github';
+  if (target !== 'github') {
+    throw new Error(`Unknown deploy target "${target}". Use "github".`);
   }
 
   const result = await build(opts);
 
-  if (target === 'github') {
-    await publishToGithubPages(result.outDir, {
-      cwd,
-      branch: opts.branch ?? config.deploy?.branch,
-      message: opts.message,
-      basePath: config.build.basePath,
-    });
-  } else {
-    await publishToCloudflare(result.outDir, {
-      cwd,
-      projectName: opts.projectName ?? config.deploy?.projectName,
-    });
-  }
+  await publishToGithubPages(result.outDir, {
+    cwd,
+    branch: opts.branch ?? config.deploy?.branch,
+    message: opts.message,
+    basePath: config.build.basePath,
+  });
 
   return { outDir: result.outDir, target };
 }

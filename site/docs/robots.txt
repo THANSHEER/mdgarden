@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thansheer.github.io/mdgarden/docs/sitemap.xml

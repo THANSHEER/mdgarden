@@ -7,6 +7,7 @@ import { initToc } from './toc.js';
 import { initPopovers } from './popover.js';
 import { initTransitions } from './transitions.js';
 import { initScrollbars } from './scrollbars.js';
+import { initCodeCopy } from './codecopy.js';
 
 /** Prefix a root-relative URL with the base path stored on the <html> element. */
 function withBase(url: string): string {
@@ -34,6 +35,7 @@ function start(): void {
   initPopovers();
   initTransitions();
   initScrollbars();
+  initCodeCopy();
   loadMermaid();
 }
 

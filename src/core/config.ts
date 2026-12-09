@@ -104,7 +104,7 @@ function deepMerge<T>(base: T, override: unknown): T {
 /**
  * Derive build.basePath from site.baseUrl when basePath is not explicitly set.
  * Works for any hosting provider that serves the site at a URL sub-path
- * (GitHub Pages project sites, Cloudflare, Vercel, Render, AWS, Azure, etc.).
+ * (GitHub Pages project sites, Vercel, Render, AWS, Azure, etc.).
  *
  * Examples:
  *   "https://owner.github.io/my-repo"  → "/my-repo"

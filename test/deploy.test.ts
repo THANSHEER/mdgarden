@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { publishSite, publishToCloudflare, publishToGithubPages } from '../src/core/deploy.js';
+import { publishSite, publishToGithubPages } from '../src/core/deploy.js';
 
 const execFileAsync = promisify(execFile);
 const git = (args: string[], cwd: string) => execFileAsync('git', args, { cwd });
@@ -19,38 +19,14 @@ describe('publishSite', () => {
     await fs.rm(dir, { recursive: true, force: true });
   });
 
-  it('throws when no deploy target can be resolved', async () => {
-    await expect(publishSite({ cwd: dir })).rejects.toThrow(/No deploy target specified/);
+  it('defaults to github target when none is specified', async () => {
+    await expect(publishSite({ cwd: dir })).rejects.toThrow(/is not a git repository/);
   });
 
   it('rejects an unknown target', async () => {
     await expect(publishSite({ cwd: dir, target: 'azure' as never })).rejects.toThrow(/Unknown deploy target/);
   });
 });
-
-describe('publishToCloudflare', () => {
-  it('errors clearly when wrangler is not installed and npx is unavailable', async () => {
-    // Use a cwd-relative PATH override so neither `wrangler` nor `npx` resolve.
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mdgarden-cf-'));
-    try {
-      await expect(
-        publishToCloudflareWithEmptyPath(dir),
-      ).rejects.toThrow(/wrangler CLI not found/);
-    } finally {
-      await fs.rm(dir, { recursive: true, force: true });
-    }
-  });
-});
-
-async function publishToCloudflareWithEmptyPath(cwd: string): Promise<void> {
-  const originalPath = process.env.PATH;
-  process.env.PATH = '';
-  try {
-    await publishToCloudflare(cwd, { cwd });
-  } finally {
-    process.env.PATH = originalPath;
-  }
-}
 
 describe('publishToGithubPages (local bare remote)', () => {
   let remoteDir: string;

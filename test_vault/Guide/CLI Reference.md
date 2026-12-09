@@ -88,13 +88,12 @@ Update behavior depends on the install source:
 
 ### `mdgarden publish [contentDir]`
 
-Build, then deploy straight to GitHub Pages or Cloudflare Pages.
+Build, then deploy straight to GitHub Pages.
 
 | Flag | Description |
 |---|---|
-| `-t, --target <target>` | Deploy target: `github` or `cloudflare` |
+| `-t, --target <target>` | Deploy target (default `github`) |
 | `-b, --branch <branch>` | Git branch for GitHub Pages (default `gh-pages`) |
-| `--project-name <name>` | Cloudflare Pages project name |
 | `-m, --message <message>` | Commit message for the GitHub Pages deploy |
 | `-o, --out <dir>` | Output directory |
 | `-c, --config <file>` | Path to `mdgarden.config.json` |

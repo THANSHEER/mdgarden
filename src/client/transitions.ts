@@ -4,6 +4,7 @@ import { initGraph } from './graph.js';
 import { initToc } from './toc.js';
 import { initPopovers } from './popover.js';
 import { initExplorer } from './explorer.js';
+import { initCodeCopy } from './codecopy.js';
 
 export function initTransitions(): void {
   if (
@@ -41,6 +42,7 @@ export function initTransitions(): void {
         initToc();
         initPopovers();
         initExplorer(); // re-bind folder toggles and open the new active link's ancestors
+        initCodeCopy();
 
         loadMermaidIfNeeded();
         scrollToTarget(url.hash);

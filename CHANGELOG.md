@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.7.0] - 2026-12-09 - Copy-Code Buttons, GitHub Pages Site & Simpler Publishing
+
+Sharing code snippets and publishing your garden to GitHub Pages is now faster
+and more streamlined.
+
+### Features
+- **One-Click Copy on Code Blocks** — Fenced code blocks now include a copy button with instant feedback, keyboard focus support, and automatic Mermaid diagram exclusion
+- **New Project Website & Live Docs** — Added a dedicated landing page, changelog, privacy policy, and live documentation site published on GitHub Pages
+
+### Improvements
+- **Simpler GitHub Pages Publishing** — `mdgarden publish` now defaults to GitHub Pages automatically without requiring `--target github`
+- **Streamlined Deployments & Links** — Removed legacy Cloudflare Pages deployment options and `geekstash.dev` references in favor of GitHub Pages
+- **Updated Documentation** — Refreshed README and support links to point directly to the live documentation site
+
+---
+
+**Upgrade:** `npm install -g mdgarden@latest` or run `mdgarden update`
+
 ## [0.6.0] - 2026-09-27 - Enhanced Sitemap, SEO & Discoverability
 
 Boost your digital garden's visibility across search engines and social platforms.
